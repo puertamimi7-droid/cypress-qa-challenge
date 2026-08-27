@@ -15,14 +15,15 @@ cypress-qa-project/
 │   │   │   └── login.cy.js               # Bonus: Flujo de Login (positivo + negativo)
 │   │   └── api/
 │   │       ├── test1.cy.js               # GET /v1/qa/test1
-│   │       └── test2.cy.js               # GET /v1/qa/test2 (bug conocido, ver docs/)
+│   │       └── test2.cy.js               # GET /v1/qa/test2 (bug conocido, ver results/)
 │   ├── fixtures/
 │   │   └── user.json                     # Datos base reutilizables para el registro
 │   └── support/
 │       ├── commands.js                   # Comandos custom (fillAccountInformationForm, deleteCurrentAccount)
 │       └── e2e.js
-├── docs/
-│   └── bugreport-test2.md                # Bug report formal del 500 en /v1/qa/test2
+├── results/
+│   ├── bugreport-test2.md                # Bug report formal del 500 en /v1/qa/test2
+│   └── improvement-recommendations.md    # Recomendaciones de mejora (documentación, testabilidad, etc.)
 ├── cypress.config.js
 ├── package.json
 └── README.md
@@ -36,6 +37,13 @@ cypress-qa-project/
 ## Instalación
 
 ```bash
+# 1. Clonar el repositorio
+git clone https://github.com/puertamimi7-droid/cypress-qa-challenge.git
+
+# 2. Entrar a la carpeta del proyecto
+cd cypress-qa-challenge
+
+# 3. Instalar dependencias (incluye Cypress)
 npm install
 ```
 
@@ -102,7 +110,7 @@ Se probaron los dos endpoints disponibles en el explorer de QA:
 - `Content-Type` es JSON.
 
 ### `test2.cy.js`
-Durante la exploración manual (ver `docs/bugreport-test2.md`) se detectó que
+Durante la exploración manual (ver `results/bugreport-test2.md`) se detectó que
 este endpoint devuelve **consistentemente un 500 Internal Server Error** con
 el body `{ "code": "SYS-ERR", "message": "An Error", "details": "SYSTEM_ERROR", "status": 500 }`.
 
@@ -122,7 +130,17 @@ el comportamiento actual como un "bug-guard test"**:
 | Endpoint | Resultado | ¿Es bug? |
 |---|---|---|
 | `GET /v1/qa/test1` | 200 OK, contrato correcto | No |
-| `GET /v1/qa/test2` | 500 Internal Server Error (`SYS-ERR` / `SYSTEM_ERROR`) | **Sí** — ver `docs/bugreport-test2.md` |
+| `GET /v1/qa/test2` | 500 Internal Server Error (`SYS-ERR` / `SYSTEM_ERROR`) | **Sí** — ver `results/bugreport-test2.md` |
+
+## Resultados y documentación de mejora
+
+En la carpeta [`results/`](./results) se documentan:
+- **`bugreport-test2.md`** — bug report formal (formato estándar de issue template)
+  del error 500 encontrado en `GET /v1/qa/test2`.
+- **`improvement-recommendations.md`** — recomendaciones de mejora para la
+  aplicación y la API, basadas en hallazgos reales durante la exploración
+  manual y la automatización (documentación de zona horaria, testabilidad,
+  mensajes de error, etc.).
 
 ## Posibles mejoras futuras (fuera de alcance de este ejercicio)
 
