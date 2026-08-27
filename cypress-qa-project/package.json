@@ -1,0 +1,16 @@
+{
+  "name": "cypress-qa-challenge",
+  "version": "1.0.0",
+  "description": "Suite de pruebas Cypress para Automation Exercise (UI) y echo-serv (API)",
+  "private": true,
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "test:ui": "cypress run --spec \"cypress/e2e/ui/**/*.cy.js\"",
+    "test:api": "cypress run --spec \"cypress/e2e/api/**/*.cy.js\"",
+    "test:all": "cypress run"
+  },
+  "devDependencies": {
+    "cypress": "^13.15.0"
+  }
+}

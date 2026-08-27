@@ -1,0 +1,17 @@
+{
+  "genderId": 1,
+  "password": "Cypress#2026!",
+  "birthDay": "15",
+  "birthMonth": "May",
+  "birthYear": "1995",
+  "firstName": "Maria",
+  "lastName": "Gomez",
+  "company": "TBX QA Labs",
+  "address1": "Calle 84 #45-12",
+  "address2": "Apto 301",
+  "country": "Colombia",
+  "state": "Atlantico",
+  "city": "Barranquilla",
+  "zipcode": "080001",
+  "mobileNumber": "3001234567"
+}
