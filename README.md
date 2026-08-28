@@ -15,7 +15,8 @@ cypress-qa-project/
 │   │   │   └── login.cy.js               # Bonus: Flujo de Login (positivo + negativo)
 │   │   └── api/
 │   │       ├── test1.cy.js               # GET /v1/qa/test1
-│   │       └── test2.cy.js               # GET /v1/qa/test2 (bug conocido, ver results/)
+│   │       ├── test2.cy.js               # GET /v1/qa/test2 (bug conocido, ver results/)
+│   │       └── echo.cy.js                # GET y POST /v1/echo (Echo Server) — punto adicional
 │   ├── fixtures/
 │   │   └── user.json                     # Datos base reutilizables para el registro
 │   └── support/
@@ -124,6 +125,43 @@ el comportamiento actual como un "bug-guard test"**:
 > Si en el futuro el endpoint se corrige y comienza a responder 200, estos
 > tests fallarán intencionalmente — eso es una señal correcta de que hay que
 > actualizar la suite y cerrar el ticket del bug.
+
+## Punto adicional — Pruebas de API con Echo Server (`GET`/`POST /v1/echo`)
+
+Este es un punto separado del examen ("Parte 2: Pruebas de API con Echo Server"),
+distinto del anterior. Se seleccionaron los endpoints **`GET /v1/echo`** y
+**`POST /v1/echo`**, documentados en el
+[Swagger de echo-serv](https://echo-serv.tbxnet.com/explorer/#/Echo) bajo la
+sección "Echo":
+
+| Parámetro (query) | Requerido | Descripción |
+|---|---|---|
+| `text` | Sí | Texto que el servidor repite en la respuesta |
+| `randomawait` | No | Tiempo máx. en segundos de delay aleatorio |
+| `wait` | No | Tiempo fijo en segundos de delay forzado |
+| `errorCode` | No | Si se envía, el servidor responde con ese código HTTP a propósito |
+
+`echo.cy.js` cubre, para **ambos** métodos (GET y POST), los 4 aspectos
+pedidos explícitamente en la consigna:
+
+- **Status Code**: valida `200` en el caso exitoso.
+- **Response Time**: valida que la respuesta tarde menos de **3000 ms**.
+- **Response Body**: valida que el `text` devuelto coincida exactamente con
+  el enviado, y que las respuestas de error tengan la forma
+  `{ code, message }`.
+- **Headers**: valida `Content-Type: application/json` y la presencia del
+  header `server: cloudflare` (infraestructura real que sirve la API).
+
+**Manejo de errores:** en vez de esperar a que ocurra un error real, se
+aprovecha el parámetro `errorCode` que expone la propia API para **forzar**
+errores de forma controlada y reproducible (`400`, `404`, `500`), incluyendo
+el caso de omitir el parámetro requerido `text` (que la API rechaza con
+`400` automáticamente).
+
+**Aserción adicional relevante:** se valida que el parámetro `wait` efectivamente
+retrase la respuesta el tiempo indicado (`response.duration >= wait * 1000`),
+confirmando que el parámetro de simulación de latencia funciona como está
+documentado — útil para pruebas de rendimiento/timeout en quien consuma esta API.
 
 ## Bugs encontrados durante la exploración (Fase de Bug Reporting)
 
